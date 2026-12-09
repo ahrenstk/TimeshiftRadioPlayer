@@ -1,6 +1,6 @@
 'use strict';
 
-const VERSION = 'TimeshiftRadioPlayer-v2026-12-09d';
+const VERSION = 'TimeshiftRadioPlayer-v2026-12-09e';
 const CACHE_STATIC = VERSION + '-static';
 
 const ASSETS_TO_CACHE = [
@@ -63,18 +63,19 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     caches.match(request, { ignoreSearch: true }).then((cachedResponse) => {
-
       if (cachedResponse) {
         return cachedResponse;
       }
 
       if (request.mode === 'navigate' || request.destination === 'document') {
-        return caches.match('./index.html', { ignoreSearch: true })
-          .then((indexFallback) => indexFallback || fetch(request));
+        return fetch(request).catch(() => {
+          return caches.match('./index.html', { ignoreSearch: true });
+        });
       }
 
       return fetch(request);
     })
   );
 });
+
 
