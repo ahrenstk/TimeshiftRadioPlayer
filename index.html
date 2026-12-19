@@ -2485,26 +2485,26 @@ SOFTWARE.
 			            return;
 			        }
 			
-			        if (this.isRebuffering) {
-			            if (this.state.playlistChunks.length >= 2 || !this.state.isConnected) {
-			                this.isRebuffering = false;
-			            } else {
-			                if (currentGeneration === this.jumpGeneration) {
-			                    this.playbackTimeoutId = setTimeout(() => this.#playbackLoop(), 200);
-			                }
-			                return;
-			            }
-			        }
-			
-			        if (this.state.playlistChunks.length === 0) {
-			            if (now >= this.virtualPlayTime) {
-			                this.isRebuffering = true;
-			            }
-			            if (currentGeneration === this.jumpGeneration) {
-			                this.playbackTimeoutId = setTimeout(() => this.#playbackLoop(), 250);
-			            }
-			            return;
-			        }
+                    if (this.isRebuffering) {
+					    if (this.state.playlistChunks.length >= 1) {
+					        this.isRebuffering = false;
+					    } else {
+					        if (currentGeneration === this.jumpGeneration) {
+					            this.playbackTimeoutId = setTimeout(() => this.#playbackLoop(), 200);
+					        }
+					        return;
+					    }
+					}
+
+
+					if (this.state.playlistChunks.length === 0) {
+					    this.isRebuffering = true;
+					    if (currentGeneration === this.jumpGeneration) {
+					        this.playbackTimeoutId = setTimeout(() => this.#playbackLoop(), 250);
+					    }
+					    return;
+					}
+					
 			
 			        this.state.isDecoding = true;
 			        const chunkEntry = this.state.playlistChunks.shift();
