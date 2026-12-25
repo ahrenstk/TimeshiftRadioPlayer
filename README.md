@@ -28,7 +28,7 @@ I developed the software **TimeshiftRadioPlayer** specifically for train journey
 
 ## Key Features
 
-- **True Timeshift Playback:** Pause live radio, rewind and forward in steps (1 chunk (monstly one minute) or 10 chunks (mostly 10 minutes)).
+- **True Timeshift Playback:** Pause live radio, rewind and forward in steps (1 chunk (mostly one minute) or 10 chunks (mostly 10 minutes)).
 - **Client-Side Chunk Persistence:** Audio chunks are buffered and stored locally using **IndexedDB**, surviving network drops and stream reconnects.
 - **Low-Level MPEG Frame Parsing:** Custom stream parser checks MPEG sync words, frame headers, bitrates, and sample rates to guarantee clean, uncorrupted chunk boundaries.
 - **Smart Reconnection & Overlap Detection:** Uses trailing frame signatures to detect and eliminate duplicate audio segments when reconnecting.
@@ -70,37 +70,36 @@ By running this application, the data (e.g. chunks and station presets) are save
 You can customize the available radio streams directly in the `App` class constructor inside the script:
 
 ```javascript
-this.livestations = {
-            { name: "BOB! & Best of Rock", url: "dynamic" }, 
-            { name: "BOB! & Best of Rock AAC", url: "dynamic_aac" },
-            { name: "RADIO BOB!", url: "https://streams.radiobob.de/bob-national/mp3-128/streams.radiobob.de" },
-            { name: "RADIO BOB! AAC", url: "https://streams.radiobob.de/bob-national/aac-64/streams.radiobob.de" },
-};
+this.livestations = [
+    { name: "BOB! & Best of Rock", url: "dynamic_one" },
+    { name: "BOB! & Best of Rock AAC", url: "dynamic_two" },
+    { name: "RADIO BOB!", url: "https://streams.radiobob.de/bob-national/mp3-128/streams.radiobob.de" },
+    { name: "RADIO BOB! AAC", url: "https://streams.radiobob.de/bob-national/aac-64/streams.radiobob.de" }
+];
 ```
 
-The first two entries (dynamic and dynamic_aac) correspond to the four entries t1, t2, t3, t4 listed below. The software automatically switches between two stations at :03, :27, :33, and :57 past the hour. If this logic is not required, you can delete this tow lines. You can but must not delete the software logic.
+The first two entries (dynamic and dynamic_aac) correspond to the four entries t1, t2, t3, t4 listed below. The software automatically switches between two stations at :03, :27, :33, and :57 past the hour. If this logic is not required, you can delete this two lines. You can but must not delete the software logic.
 
 
 ```javascript
-this.stations = {
-            { name: "RADIO BOB!", url: "https://streams.radiobob.de/bob-national/mp3-128/streams.radiobob.de" },
-            { name: "RADIO BOB! Best of Rock", url: "https://streams.radiobob.de/bob-bestofrock/mp3-128/streams.radiobob.de" },
-
-};
+this.stations = [
+    { name: "RADIO BOB!", url: "https://streams.radiobob.de/bob-national/mp3-128/streams.radiobob.de" },
+    { name: "RADIO BOB! Best of Rock", url: "https://streams.radiobob.de/bob-bestofrock/mp3-128/streams.radiobob.de" }
+];
 ```
 List of recordable streams. Only MP3 can be used. Please also set the correct bitrate.
 
 
 ```javascript
 this.dynamicUrls = {
-	dynamic: {
-		primary: "https://streams.radiobob.de/bob-national/mp3-128/streams.radiobob.de",
-		secondary: "https://streams.radiobob.de/bob-bestofrock/mp3-128/streams.radiobob.de"
-	},
-	dynamic_aac: {
-		primary: "https://streams.radiobob.de/bob-national/aac-64/streams.radiobob.de",
-		secondary: "https://streams.radiobob.de/bob-bestofrock/aac-64/mediaplayer"
-	}
+    dynamic_one: {
+        primary: "https://streams.radiobob.de/bob-national/mp3-128/streams.radiobob.de",
+        secondary: "https://streams.radiobob.de/bob-bestofrock/mp3-128/streams.radiobob.de"
+    },
+    dynamic_two: {
+        primary: "https://streams.radiobob.de/bob-national/aac-64/streams.radiobob.de",
+        secondary: "https://streams.radiobob.de/bob-bestofrock/aac-64/mediaplayer"
+    }
 };
 ```
 
