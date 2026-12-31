@@ -58,6 +58,7 @@ You only need a modern web browser that supports:
 ### Installation & Local Run
 
 - copy `index.html` and change settings e.g. stations (index.html)
+- copy `legal.html` and `privacy.html` and change content
 - for Progressive Web App (PWA) copy `index.html`, `manifest.json`, `sw.js`, `icon-192.png` and `icon-512.png` and change e.g. dbname (index.html), id (manifest.json), CACHE_NAME (sw.js)
 
 ## Privacy Notice
